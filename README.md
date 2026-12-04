@@ -63,7 +63,9 @@ flowchart TB
 
 ### Imagen de la topología
 
-![Topología del laboratorio](imagenes/topologia.png)
+![Topología del laboratorio]
+<img width="652" height="510" alt="image" src="https://github.com/user-attachments/assets/b0611c37-12aa-4a56-8bfa-58dacbb43108" />
+
 
 ---
 
@@ -140,36 +142,7 @@ A diferencia de SNMPv1 y SNMPv2c, SNMPv3 permite implementar mecanismos de auten
 | Servidor autorizado | 10.23.13.4 |
 | Puerto | UDP 161 |
 
-**Nota:** Las contraseñas y claves de autenticación no se publican en este repositorio.
-
-### Validación desde Ubuntu
-
-Se utiliza `snmpwalk` para verificar la comunicación SNMPv3 con los dispositivos.
-
-Ejemplo de consulta:
-
-```bash
-snmpwalk -v3 -l authPriv \
--u zabbixv3 \
--a SHA \
--x AES \
-10.23.13.1 \
-1.3.6.1.2.1.1
-```
-
 La consulta permite recuperar información del grupo System de SNMP.
-
-### Evidencias
-
-![Configuración SNMPv3 en R1](imagenes/04-snmpv3-r1.png)
-
-![Configuración SNMPv3 en SW1](imagenes/05-snmpv3-sw1.png)
-
-![Captura SNMPv3 con Wireshark](imagenes/06-snmpv3-cifrado.png)
-
-![Consulta SNMPv3 desde SERVER-DB](imagenes/07-snmpwalk.png)
-
----
 
 ## 6. Implementación de Zabbix
 
@@ -227,30 +200,6 @@ El objetivo es disponer de un punto centralizado donde consultar eventos relacio
 | FortiGate | Envío de eventos del firewall |
 | SERVER-DB | Recepción y almacenamiento de registros |
 
-### Configuración y funcionamiento
-
-Se habilita la recepción de registros Syslog en el servidor Linux y se configura el envío de mensajes desde los dispositivos de red.
-
-Los registros permiten identificar eventos como:
-
-- Cambios de estado de interfaces.
-- Eventos de conectividad.
-- Cambios de configuración.
-- Eventos de administración.
-- Alertas y eventos relacionados con el firewall.
-
-### Evidencias
-
-![Configuración Syslog en R1](imagenes/12-syslog-r1.png)
-
-![Configuración Syslog en SW1](imagenes/13-syslog-sw1.png)
-
-![Configuración Syslog en FortiGate](imagenes/14-syslog-fortigate.png)
-
-![Recepción de eventos en Ubuntu](imagenes/15-syslog-servidor.png)
-
----
-
 ## 8. Sincronización horaria mediante NTP autenticado
 
 La sincronización horaria es fundamental para mantener la consistencia temporal de los eventos registrados en los dispositivos de red.
@@ -275,35 +224,10 @@ Se utiliza Chrony en Ubuntu Server como servicio de sincronización horaria y se
 | Key ID | 1 |
 | Red autorizada | 10.23.13.0/24 |
 
-### Verificación en Ubuntu
-
-```bash
-sudo chronyc tracking
-sudo chronyc sources -v
-```
-
-### Verificación en Cisco
-
-```cisco
-show ntp status
-show ntp associations detail
-```
-
 La validación debe demostrar que los dispositivos Cisco mantienen una asociación NTP autenticada y que sus relojes se encuentran sincronizados.
 
 **Estado de validación:** SERVER-DB se encuentra sincronizado con fuentes externas. La sincronización autenticada de R1 todavía está pendiente de resolución y comprobación. No se declara este objetivo como completado hasta obtener una asociación válida.
 
-### Evidencias
-
-![Estado NTP de Chrony](imagenes/16-ntp-chrony.png)
-
-![Asociación NTP en R1](imagenes/17-ntp-r1.png)
-
-![Asociación NTP en SW1](imagenes/18-ntp-sw1.png)
-
-![Marcas de tiempo en Syslog](imagenes/19-ntp-syslog.png)
-
----
 
 ## 9. Seguridad y buenas prácticas
 
@@ -317,61 +241,6 @@ Durante la implementación se consideran los siguientes principios:
 - Sincronización horaria de los dispositivos.
 - Protección de credenciales y claves.
 - Separación de funciones de administración y monitoreo.
-
----
-
-## 10. Estructura del repositorio
-
-La organización del repositorio permite identificar las configuraciones de cada dispositivo, las evidencias y los archivos utilizados durante la implementación.
-
-```text
-Seguridad_Redes_Zabbix_SNMP/
-│
-├── README.md
-│
-├── configuraciones/
-│   ├── R1-running-config.txt
-│   ├── SW1-running-config.txt
-│   ├── FortiGate-config.txt
-│   └── SERVER-DB-config.txt
-│
-├── imagenes/
-│   ├── topologia.png
-│   ├── 01-direccionamiento-r1.png
-│   ├── 02-direccionamiento-sw1.png
-│   ├── 03-conectividad.png
-│   ├── 04-snmpv3-r1.png
-│   ├── 05-snmpv3-sw1.png
-│   ├── 06-snmpv3-cifrado.png
-│   ├── 07-snmpwalk.png
-│   ├── 08-zabbix-dashboard.png
-│   ├── 09-zabbix-hosts.png
-│   ├── 10-zabbix-interfaces.png
-│   ├── 11-zabbix-alerta.png
-│   ├── 12-syslog-r1.png
-│   ├── 13-syslog-sw1.png
-│   ├── 14-syslog-fortigate.png
-│   ├── 15-syslog-servidor.png
-│   ├── 16-ntp-chrony.png
-│   ├── 17-ntp-r1.png
-│   ├── 18-ntp-sw1.png
-│   └── 19-ntp-syslog.png
-│
-└── scripts/
-    └── (Scripts utilizados, si corresponde)
-```
-
----
-
-## 11. Conclusión
-
-La implementación de este laboratorio permite integrar diferentes tecnologías de administración, monitoreo y seguridad dentro de una infraestructura de red.
-
-Mediante SNMPv3 se busca garantizar la supervisión segura de los dispositivos; Zabbix centraliza la información y permite detectar eventos de disponibilidad; Syslog proporciona un mecanismo de centralización de registros y NTP permite mantener la coherencia temporal de los eventos.
-
-La integración de Cisco IOS, Cisco IOSvL2, FortiGate y Ubuntu Server proporciona un entorno práctico para comprender la administración de infraestructuras, la supervisión de dispositivos y la aplicación de controles de seguridad.
-
-Este proyecto documenta las configuraciones, pruebas y evidencias obtenidas durante el desarrollo del laboratorio.
 
 ---
 
