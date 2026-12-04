@@ -43,24 +43,6 @@ La infraestructura está compuesta por:
 - **FortiGate:** Firewall FortiOS.
 - **SERVER-DB:** Servidor Ubuntu Linux con Zabbix, Chrony y servicios de administración.
 
-### Diagrama lógico
-
-```mermaid
-flowchart TB
-    INTERNET((Internet))
-    R1["R1<br/>Cisco IOSv<br/>10.23.13.1"]
-    SW1["SW1<br/>Cisco IOSvL2<br/>10.23.13.2"]
-    FGT["FortiGate<br/>FortiOS 7.0.9<br/>10.23.13.5"]
-    SERVER["SERVER-DB<br/>Ubuntu 26.04 LTS<br/>10.23.13.4"]
-    
-    INTERNET --- R1
-    R1 --- SW1
-    SW1 --- SERVER
-    SW1 --- FGT
-```
-
-
-
 ### Imagen de la topología
  
 <img width="652" height="510" alt="image" src="https://github.com/user-attachments/assets/b0611c37-12aa-4a56-8bfa-58dacbb43108" />
