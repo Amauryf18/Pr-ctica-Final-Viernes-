@@ -59,7 +59,7 @@ flowchart TB
     SW1 --- FGT
 ```
 
-> El diagrama representa la distribución lógica de los dispositivos. Se debe contrastar con la topología física implementada en GNS3 antes de entregar.
+
 
 ### Imagen de la topología
  
