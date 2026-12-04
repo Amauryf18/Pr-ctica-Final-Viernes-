@@ -154,16 +154,6 @@ Se plantea utilizar un trigger que detecte cuando una interfaz de red cambia a e
 
 La validación consiste en desconectar o deshabilitar una interfaz controlada del laboratorio, comprobar que Zabbix detecta el evento y verificar la generación de la alerta.
 
-### Evidencias
-
-![Dashboard de Zabbix](imagenes/08-zabbix-dashboard.png)
-
-![Dispositivos registrados en Zabbix](imagenes/09-zabbix-hosts.png)
-
-![Métricas de interfaces](imagenes/10-zabbix-interfaces.png)
-
-![Alerta por caída de interfaz](imagenes/11-zabbix-alerta.png)
-
 ---
 
 ## 7. Centralización de registros mediante Syslog
