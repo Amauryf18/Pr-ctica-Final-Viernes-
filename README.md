@@ -62,8 +62,7 @@ flowchart TB
 > El diagrama representa la distribución lógica de los dispositivos. Se debe contrastar con la topología física implementada en GNS3 antes de entregar.
 
 ### Imagen de la topología
-
-![Topología del laboratorio]
+ 
 <img width="652" height="510" alt="image" src="https://github.com/user-attachments/assets/b0611c37-12aa-4a56-8bfa-58dacbb43108" />
 
 
